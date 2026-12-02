@@ -21,6 +21,9 @@
     nav a { font-weight: 600; }
     .muted { color: #52627b; }
     .notice { padding: 12px 16px; background: #fff8e6; border-left: 4px solid #d79a1e; border-radius: 4px; }
+    .language-switch { text-align: right; margin-bottom: 12px; }
+    .language-switch button { font: inherit; font-weight: 600; color: #174fba; background: #fff; border: 1px solid #b8cbe8; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { color: #fff; background: #174fba; border-color: #174fba; }
     footer { color: #52627b; font-size: 0.9rem; text-align: center; }
     @media (max-width: 480px) { main { padding: 20px 12px 40px; } header, article { padding: 20px; } }
   </style>
@@ -28,16 +31,22 @@
 <body>
 <main>
   <header>
+    <div class="language-switch" role="group" aria-label="Language" hidden>
+      <button type="button" data-language="en" aria-pressed="false">ENG</button>
+      <button type="button" data-language="vi" aria-pressed="true">VIE</button>
+    </div>
     <p class="muted">MARKIO PDF PIN</p>
-    <h1>Quyền riêng tư &amp; điều khoản</h1>
-    <p>Privacy Policy &amp; Terms of Use</p>
-    <p class="muted">Cập nhật / Last updated: 2026-12-02</p>
+    <h1 lang="vi">Quyền riêng tư &amp; điều khoản</h1>
+    <h1 lang="en">Privacy Policy &amp; Terms of Use</h1>
+    <p class="muted" lang="vi">Cập nhật: 2026-12-02</p>
+    <p class="muted" lang="en">Last updated: 2026-12-02</p>
     <nav aria-label="Nội dung / Contents">
-      <a href="#privacy-vi">Quyền riêng tư</a>
-      <a href="#terms-vi">Điều khoản</a>
-      <a href="#privacy-en">Privacy policy</a>
-      <a href="#terms-en">Terms of use</a>
-      <a href="#contact">Liên hệ / Contact</a>
+      <a lang="vi" href="#privacy-vi">Quyền riêng tư</a>
+      <a lang="vi" href="#terms-vi">Điều khoản</a>
+      <a lang="en" href="#privacy-en">Privacy policy</a>
+      <a lang="en" href="#terms-en">Terms of use</a>
+      <a lang="vi" href="#contact">Liên hệ</a>
+      <a lang="en" href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -144,12 +153,30 @@
   </article>
 
   <article id="contact">
-    <h2>Liên hệ / Contact</h2>
-    <p>Về quyền riêng tư, dữ liệu hoặc điều khoản sử dụng, vui lòng liên hệ nhà phát triển Markio PDF Pin theo địa chỉ dưới đây.</p>
+    <h2 lang="vi">Liên hệ</h2>
+    <h2 lang="en">Contact</h2>
+    <p lang="vi">Về quyền riêng tư, dữ liệu hoặc điều khoản sử dụng, vui lòng liên hệ nhà phát triển Markio PDF Pin theo địa chỉ dưới đây.</p>
     <p lang="en">For questions about privacy, data or these terms, please contact the Markio PDF Pin developer at the address below.</p>
     <p class="notice"><strong>Email:</strong> [khongquocdai@gmail.com]</p>
   </article>
   <footer>Markio PDF Pin</footer>
 </main>
+<script>
+  const languageButtons = document.querySelectorAll('[data-language]');
+  function setLanguage(language) {
+    document.documentElement.lang = language;
+    document.querySelectorAll('main [lang]').forEach(element => {
+      element.hidden = element.lang !== language;
+    });
+    languageButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    });
+  }
+  languageButtons.forEach(button => {
+    button.addEventListener('click', () => setLanguage(button.dataset.language));
+  });
+  setLanguage('vi');
+  document.querySelector('.language-switch').hidden = false;
+</script>
 </body>
 </html>
